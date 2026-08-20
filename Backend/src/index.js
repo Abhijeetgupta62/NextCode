@@ -1,7 +1,6 @@
 const express = require('express');
 const app = express();
 require('dotenv').config();
-
 const main = require('./config/db');
 const cookieParser = require('cookie-parser');
 const authRouter = require('./routes/userAuth');
@@ -11,6 +10,7 @@ const submitRouter = require('./routes/submit');
 const aiRouter = require('./routes/aiChatting');
 const videoRouter = require('./routes/videoCreator');
 const cors = require('cors');
+
 
 // CORS
 app.use(
@@ -37,6 +37,8 @@ app.get('/', (req, res) => {
     });
 });
 
+
+
 const InitializeConnection = async () => {
     try {
         await main();
@@ -53,5 +55,6 @@ const InitializeConnection = async () => {
         console.log('Error:', err);
     }
 };
+
 
 InitializeConnection();

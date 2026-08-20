@@ -1,6 +1,7 @@
 const mongoose = require('mongoose');
 const {Schema} = mongoose;
 
+
 const videoSchema = new Schema({
     problemId: {
         type: Schema.Types.ObjectId,
@@ -32,8 +33,8 @@ const videoSchema = new Schema({
     timestamps:true
 });
 
-
-
 const SolutionVideo = mongoose.model("solutionVideo",videoSchema);
+
+
 
 module.exports = SolutionVideo;

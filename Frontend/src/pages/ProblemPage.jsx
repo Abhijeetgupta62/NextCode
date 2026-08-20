@@ -29,18 +29,15 @@ const ProblemPage = () => {
   const [activeRightTab, setActiveRightTab] = useState('code');
   const editorRef = useRef(null);
   let {problemId}  = useParams();
-
-
   const { handleSubmit } = useForm();
 
- useEffect(() => {
+
+  useEffect(() => {
     const fetchProblem = async () => {
       setLoading(true);
-      try {
-        
+      try{
         const response = await axiosClient.get(`/problem/problemById/${problemId}`);
        
-        
         const startCode = response.data.startCode || [];
 
         const selectedCode = startCode.find(
@@ -66,11 +63,9 @@ const ProblemPage = () => {
   useEffect(() => {
     if (problem) {
       const startCode = problem.startCode || [];
-
       const selectedCode = startCode.find(
         sc => sc.language === langMap[selectedLanguage]
       );
-
       setCode(selectedCode?.initialCode || '');
     }
   }, [selectedLanguage, problem]);
@@ -91,7 +86,7 @@ const ProblemPage = () => {
     setIsRunning(true);
     setRunResult(null);
 
-    try {
+    try{
       const response = await axiosClient.post(
         `/submission/run/${problemId}`,
         {
@@ -99,21 +94,18 @@ const ProblemPage = () => {
           language: selectedLanguage
         }
       );
-
       setRunResult(response.data);
       setActiveRightTab('testcase');
-
-    } catch (error) {
+    } 
+    catch(error){
       console.error('Error running code:', error);
-
       setRunResult({
         success: false,
         error: 'Internal server error'
       });
-
       setActiveRightTab('testcase');
-
-    } finally {
+    } 
+    finally {
       setIsRunning(false);
     }
   };
@@ -121,7 +113,6 @@ const ProblemPage = () => {
   const handleSubmitCode = async () => {
     setIsSubmitting(true);
     setSubmitResult(null);
-
     try {
       const response = await axiosClient.post(
         `/submission/submit/${problemId}`,
@@ -130,17 +121,16 @@ const ProblemPage = () => {
           language: selectedLanguage
         }
       );
-
       setSubmitResult(response.data);
       setActiveRightTab('result');
 
-    } catch (error) {
+    } 
+    catch(error){
       console.error('Error submitting code:', error);
-
       setSubmitResult(null);
       setActiveRightTab('result');
-
-    } finally {
+    } 
+    finally{
       setIsSubmitting(false);
     }
   };
@@ -163,7 +153,7 @@ const ProblemPage = () => {
     }
   };
 
-  if (loading && !problem) {
+  if(loading && !problem){
     return (
       <div className="flex justify-center items-center min-h-screen">
         <span className="loading loading-spinner loading-lg"></span>

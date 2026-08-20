@@ -1,6 +1,7 @@
 const mongoose = require('mongoose');
 const Schema = mongoose.Schema;
  
+
 const submissionSchema = new Schema({
   userId: {
     type: Schema.Types.ObjectId,
@@ -50,10 +51,10 @@ const submissionSchema = new Schema({
   timestamps: true
 });
 
-
 submissionSchema.index({userId:1 , problemId:1});
 
-
 const Submission = mongoose.model('submission',submissionSchema);
+
+
 
 module.exports = Submission;

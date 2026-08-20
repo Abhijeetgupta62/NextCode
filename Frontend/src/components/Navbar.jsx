@@ -3,28 +3,28 @@ import { useDispatch, useSelector } from 'react-redux';
 import axiosClient from '../utils/axiosClient';
 import { logoutUser, updateUser } from '../authSlice';
 
+
+
 function Navbar() {
   const dispatch = useDispatch();
   const { user } = useSelector((state) => state.auth);
 
   const handleLogout = () => {
     dispatch(logoutUser());
-    setSolvedProblems([]);
   };
 
   const handleProfilePhoto = async (e) => {
     const file = e.target.files[0];
-
-    if (!file) return;
+    if(!file) return;
 
     // Only image files
-    if (!file.type.startsWith('image/')) {
+    if(!file.type.startsWith('image/')){
       alert('Please select an image file');
       return;
     }
 
     // Maximum 5 MB
-    if (file.size > 5 * 1024 * 1024) {
+    if(file.size > 5 * 1024 * 1024) {
       alert('Image size should be less than 5 MB');
       return;
     }
@@ -37,7 +37,7 @@ function Navbar() {
       'nextcode_profile'
     );
 
-    try {
+    try{
       // Upload directly to Cloudinary
       const response = await fetch(
         'https://api.cloudinary.com/v1_1/wlf4ipzy/image/upload',
@@ -49,10 +49,8 @@ function Navbar() {
 
       const data = await response.json();
 
-      if (!response.ok) {
-        throw new Error(
-          data.error?.message || 'Cloudinary upload failed'
-        );
+      if(!response.ok){
+        throw new Error(data.error?.message || 'Cloudinary upload failed');
       }
 
       console.log(
@@ -62,97 +60,74 @@ function Navbar() {
 
       // Save URL in MongoDB
       const { data: userData } =
-        await axiosClient.put(
-          '/user/profile-photo',
-          {
-            profilePhoto: data.secure_url
-          }
-        );
+      await axiosClient.put(
+        '/user/profile-photo',
+        {
+          profilePhoto: data.secure_url
+        }
+      );
 
       // Update Redux
       dispatch(updateUser(userData.user));
 
-      console.log(
-        'Profile photo updated successfully'
-      );
+      console.log('Profile photo updated successfully');
 
-    } catch (error) {
+    } 
+    catch(error){
       console.error(
         'Profile photo upload failed:',
         error
       );
     }
+
   };
 
-  return (
+  return(
     <>
       {/* Navbar */}
       <nav className="navbar bg-base-300 fixed top-0 left-0 w-full z-50 shadow-lg px-6">
 
         {/* Logo */}
         <div className="flex-1">
-          <NavLink
-            to="/"
-            className="text-2xl font-bold text-white hover:text-cyan-400 transition"
-          >
+          <NavLink to="/" className="text-2xl font-bold text-base-content hover:text-cyan-400 transition">
             NextCode
           </NavLink>
         </div>
-
 
         {/* Center Navigation */}
         <div className="hidden lg:flex items-center gap-2">
 
           {/* Problems */}
-          <NavLink
-            to="/"
-            className="btn btn-ghost text-base"
-          >
+          <NavLink to="/" className="btn btn-ghost text-base">
             Problems
           </NavLink>
 
           {/* Contests */}
-          <NavLink
-            to="/contests"
-            className="btn btn-ghost text-base"
-          >
+          <NavLink to="/contests" className="btn btn-ghost text-base">
             Contests
           </NavLink>
 
           {/* Leaderboard */}
-          <NavLink
-            to="/leaderboard"
-            className="btn btn-ghost text-base"
-          >
+          <NavLink to="/leaderboard" className="btn btn-ghost text-base">
             Leaderboard
           </NavLink>
 
           {/* Discussions */}
-          <NavLink
-            to="/discussions"
-            className="btn btn-ghost text-base"
-          >
+          <NavLink to="/discussions" className="btn btn-ghost text-base">
             Discussions
           </NavLink>
 
         </div>
-
 
         {/* Right Side */}
         <div className="flex-none flex items-center gap-4 ml-6">
 
           {/* Search */}
           <div className="relative w-64">
-
-            <input
-              type="text"
-              placeholder="Search problems..."
-              className="input input-bordered w-full pr-12"
-            />
+            <input type="text" placeholder="Search problems..." className="input input-bordered w-full pr-12"/>
 
             {/* Search Button */}
-            <button
-              type="button"
+            <button type="button"
               className="absolute right-0 top-0 h-full w-12 flex items-center justify-center rounded-r-lg"
               title="Search"
             >
@@ -174,10 +149,8 @@ function Navbar() {
 
           </div>
 
-
           {/* Profile Dropdown */}
           <div className="dropdown dropdown-end">
-
             {/* Hidden File Input */}
             <input
               type="file"
@@ -187,15 +160,9 @@ function Navbar() {
               onChange={handleProfilePhoto}
             />
 
-
             {/* Profile Image */}
-            <div
-              tabIndex={0}
-              role="button"
-              className="btn btn-ghost btn-circle avatar"
-            >
+            <div tabIndex={0} role="button" className="btn btn-ghost btn-circle avatar">
               <div className="w-10 rounded-full">
-
                 <img
                   src={
                     user?.profilePhoto ||
@@ -206,7 +173,6 @@ function Navbar() {
 
               </div>
             </div>
-
 
             {/* Dropdown Menu */}
             <ul
@@ -221,14 +187,12 @@ function Navbar() {
                 </span>
               </li>
 
-
               {/* My Profile */}
               <li>
                 <NavLink to="/profile">
                   👤 My Profile
                 </NavLink>
               </li>
-
 
               {/* My Progress */}
               <li>
@@ -237,14 +201,12 @@ function Navbar() {
                 </NavLink>
               </li>
 
-
               {/* Bookmarks */}
               <li>
                 <NavLink to="/bookmarks">
                   🔖 Bookmarks
                 </NavLink>
               </li>
-
 
               {/* Change Photo */}
               <li>
@@ -256,7 +218,6 @@ function Navbar() {
                 </label>
               </li>
 
-
               {/* Admin */}
               {user?.role === 'admin' && (
                 <li>
@@ -265,7 +226,6 @@ function Navbar() {
                   </NavLink>
                 </li>
               )}
-
 
               {/* Logout */}
               <li className="border-t border-base-300 mt-2 pt-2">
@@ -277,16 +237,14 @@ function Navbar() {
             </ul>
 
           </div>
-
         </div>
-
       </nav>
-
-
       {/* Space for fixed navbar */}
       <div className="h-20"></div>
     </>
   );
 }
+
+
 
 export default Navbar;

@@ -17,19 +17,21 @@ function Homepage() {
 
   useEffect(() => {
     const fetchProblems = async () => {
-      try {
+      try{
         const { data } = await axiosClient.get('/problem/getAllProblem');
         setProblems(data);
-      } catch (error) {
+      } 
+      catch(error){
         console.error('Error fetching problems:', error);
       }
     }; 
 
     const fetchSolvedProblems = async () => {
-      try {
+      try{
         const { data } = await axiosClient.get('/problem/problemSolvedByUser');
         setSolvedProblems(data);
-      } catch (error) {
+      } 
+      catch(error){
         console.error('Error fetching solved problems:', error);
       }
     };
@@ -37,13 +39,12 @@ function Homepage() {
     fetchProblems();
     if (user) fetchSolvedProblems();
   }, [user]);
-
+ 
 
   const filteredProblems = problems.filter(problem => {
     const difficultyMatch = filters.difficulty === 'all' || problem.difficulty === filters.difficulty;
     const tagMatch = filters.tag === 'all' || problem.tags.includes(filters.tag);
-    const statusMatch = filters.status === 'all' || 
-                      solvedProblems.some(sp => sp._id === problem._id);
+    const statusMatch = filters.status === 'all' || solvedProblems.some(sp => sp._id === problem._id);
     return difficultyMatch && tagMatch && statusMatch;
   });
 
@@ -52,8 +53,10 @@ function Homepage() {
 
       {/* Main Content */}
       <div className="container mx-auto p-4">
+
         {/* Filters */}
         <div className="flex flex-wrap gap-4 mb-6">
+
           {/* New Status Filter */}
           <select 
             className="select select-bordered"
@@ -88,6 +91,7 @@ function Homepage() {
             <option value="graph">Graph</option>
             <option value="dp">DP</option>
           </select>
+
         </div>
  
         {/* Problems List */}
@@ -95,9 +99,10 @@ function Homepage() {
           {filteredProblems.map((problem, index) => (
             <div key={problem._id} className="card bg-base-100 shadow-xl">
               <div className="card-body">
+
                 <div className="flex items-center justify-between">
                   <h2 className="card-title flex items-center">
-                    <span className="text-white w-5 text-right">
+                    <span className="text-base-content w-5 text-right">
                       {String(index + 1).padStart(2, '0')}.
                     </span>
                     <NavLink
@@ -127,6 +132,7 @@ function Homepage() {
                     ))}
                   </div>
                 </div>
+
               </div>
             </div>
           ))}
@@ -144,5 +150,6 @@ const getDifficultyBadgeColor = (difficulty) => {
     default: return 'badge-neutral';
   }
 };
+
 
 export default Homepage;

@@ -1,6 +1,7 @@
 const mongoose = require('mongoose');
 const {Schema} = mongoose;
 
+
 const userSchema = new Schema({
     firstName:{
         type: String,
@@ -21,6 +22,26 @@ const userSchema = new Schema({
         lowercase:true,
         immutable: true,
     },
+    isVerified:{
+        type:Boolean,
+        default:false
+    },
+
+    otp:{
+        type:String
+    },
+
+    otpExpiry:{
+        type:Date
+    },
+    resetOtp: {
+        type: String
+    },
+
+    resetOtpExpiry: {
+        type: Date
+    },
+    
     age:{
         type:Number,
         min:6,
@@ -45,9 +66,7 @@ const userSchema = new Schema({
         type: String,
         default: ""
     }
-},{
-    timestamps:true
-});
+},{timestamps:true});
 
 userSchema.post('findOneAndDelete', async function (userInfo) {
     if (userInfo) {
@@ -55,7 +74,7 @@ userSchema.post('findOneAndDelete', async function (userInfo) {
     }
 });
 
-
 const User = mongoose.model("user",userSchema);
+
 
 module.exports = User;

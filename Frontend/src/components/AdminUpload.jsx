@@ -5,14 +5,11 @@ import axios from 'axios';
 import axiosClient from '../utils/axiosClient'
 
 
-
 function AdminUpload(){
-    
-    const {problemId}  = useParams();
-    
-    const [uploading, setUploading] = useState(false);
-    const [uploadProgress, setUploadProgress] = useState(0);
-    const [uploadedVideo, setUploadedVideo] = useState(null);
+      const {problemId}  = useParams();
+      const [uploading, setUploading] = useState(false);
+      const [uploadProgress, setUploadProgress] = useState(0);
+      const [uploadedVideo, setUploadedVideo] = useState(null);
     
       const {
         register,
@@ -27,14 +24,14 @@ function AdminUpload(){
       const selectedFile = watch('videoFile')?.[0];
     
       // Upload video to Cloudinary
-      const onSubmit = async (data) => {
+      const onSubmit = async (data)=>{
         const file = data.videoFile[0];
         
         setUploading(true);
         setUploadProgress(0);
         clearErrors();
     
-        try {
+        try{
           // Step 1: Get upload signature from backend
           const signatureResponse = await axiosClient.get(`/video/create/${problemId}`);
           const { signature, timestamp, public_id, api_key, cloud_name, upload_url } = signatureResponse.data;
@@ -57,7 +54,6 @@ function AdminUpload(){
               setUploadProgress(progress);
             },
           });
-    
           const cloudinaryResult = uploadResponse.data;
     
           // Step 4: Save video metadata to backend
@@ -71,13 +67,15 @@ function AdminUpload(){
           setUploadedVideo(metadataResponse.data.videoSolution);
           reset(); // Reset form after successful upload
           
-        } catch (err) {
+        } 
+        catch(err){
           console.error('Upload error:', err);
           setError('root', {
             type: 'manual',
             message: err.response?.data?.message || 'Upload failed. Please try again.'
           });
-        } finally {
+        } 
+        finally{
           setUploading(false);
           setUploadProgress(0);
         }
@@ -106,6 +104,7 @@ function AdminUpload(){
               <h2 className="card-title">Upload Video</h2>
               
               <form onSubmit={handleSubmit(onSubmit)} className="space-y-4">
+
                 {/* File Input */}
                 <div className="form-control w-full">
                   <label className="label">
@@ -194,13 +193,13 @@ function AdminUpload(){
                     {uploading ? 'Uploading...' : 'Upload Video'}
                   </button>
                 </div>
+
               </form>
-            
+
             </div>
           </div>
         </div>
-    );
+      );
 }
-
 
 export default AdminUpload;

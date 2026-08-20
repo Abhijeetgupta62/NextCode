@@ -13,6 +13,11 @@ import AdminUpload from "./components/AdminUpload";
 import AdminVideo from "./components/AdminVideo";
 import PublicHomePage from "./pages/PublicHomePage";
 import Navbar from "./components/Navbar";
+import VerifyOtp from "./pages/VerifyOtp";
+import ForgotPassword from "./pages/ForgotPassword";
+import ResetPassword from "./pages/ResetPassword";
+
+
 
 function Layout({ children }) {
   return (
@@ -22,6 +27,7 @@ function Layout({ children }) {
     </>
   );
 }
+
 
 function App(){
   // code for isauthent
@@ -40,9 +46,13 @@ function App(){
 
   return(<>
     <Routes>
+
       <Route path="/" element={ isAuthenticated? <Layout> <Homepage /> </Layout>: <PublicHomePage /> }/>
       <Route path="/login" element={isAuthenticated? <Navigate to="/"/>: <Login></Login>}></Route>
+      <Route path="/forgot-password" element={isAuthenticated? <Navigate to="/" />: <ForgotPassword />}/>
+      <Route path="/reset-password" element={isAuthenticated? <Navigate to="/" />: <ResetPassword />}/>
       <Route path="/signup" element={isAuthenticated? <Navigate to="/"/>: <Signup></Signup>}></Route>
+      <Route path="/verify-otp" element={isAuthenticated? <Navigate to="/" />: <VerifyOtp />}/>
       <Route path="/admin" element={isAuthenticated && user?.role === 'admin' ? <Admin /> : <Navigate to="/" /> } />
       <Route path="/admin/create" element={isAuthenticated && user?.role === 'admin' ? <AdminPanel /> : <Navigate to="/" />} />
       <Route path="/admin/delete" element={isAuthenticated && user?.role === 'admin' ? <AdminDelete /> : <Navigate to="/" />} />
@@ -54,5 +64,7 @@ function App(){
   </>) 
  
 } 
+
+
 
 export default App;

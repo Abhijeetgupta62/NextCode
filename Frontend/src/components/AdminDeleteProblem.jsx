@@ -1,43 +1,47 @@
 import { useEffect, useState } from 'react';
 import axiosClient from '../utils/axiosClient'
 
+
+
 const AdminDelete = () => {
   const [problems, setProblems] = useState([]);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState(null);
-
 
   useEffect(() => {
     fetchProblems();
   }, []);
 
   const fetchProblems = async () => {
-    try {
+    try{
       setLoading(true);
       const { data } = await axiosClient.get('/problem/getAllProblem');
       setProblems(data);
-    } catch (err) {
+    } 
+    catch(err){
       setError('Failed to fetch problems');
       console.error(err);
-    } finally {
+    } 
+    finally{
       setLoading(false);
     }
   };
 
   const handleDelete = async (id) => {
-    if (!window.confirm('Are you sure you want to delete this problem?')) return;
+    if(!window.confirm('Are you sure you want to delete this problem?')) return;
     
-    try {
+    try{
       await axiosClient.delete(`/problem/delete/${id}`);
       setProblems(problems.filter(problem => problem._id !== id));
-    } catch (err) {
+    } 
+    catch(err){
       setError('Failed to delete problem');
       console.error(err);
     }
   };
 
 
-  if (loading) {
+  if(loading){
     return (
       <div className="flex justify-center items-center h-64">
         <span className="loading loading-spinner loading-lg"></span>
@@ -45,8 +49,8 @@ const AdminDelete = () => {
     );
   }
 
-  if (error) {
-    return (
+  if(error){
+    return(
       <div className="alert alert-error shadow-lg my-4">
         <div>
           <svg xmlns="http://www.w3.org/2000/svg" className="stroke-current shrink-0 h-6 w-6" fill="none" viewBox="0 0 24 24">
@@ -58,7 +62,7 @@ const AdminDelete = () => {
     );
   }
 
-  return (
+  return(
     <div className="container mx-auto p-4">
       <div className="flex justify-between items-center mb-6">
         <h1 className="text-3xl font-bold">Delete Problems</h1>
@@ -111,8 +115,11 @@ const AdminDelete = () => {
           </tbody>
         </table>
       </div>
+
     </div>
   );
 };
+
+
 
 export default AdminDelete;

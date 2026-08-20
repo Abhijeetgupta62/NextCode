@@ -7,11 +7,15 @@ import { useNavigate } from 'react-router';
 // Zod schema matching the problem schema
 const problemSchema = z.object({
   title: z.string().min(1, 'Title is required'),
+
   description: z.string().min(1, 'Description is required'),
+
   difficulty: z.enum(['easy', 'medium', 'hard']),
+
   tags: z.array(
     z.enum(['array', 'string', 'linkedList', 'graph', 'dp', 'hashtable'])
   ).min(1, 'At least one tag required'),
+
   visibleTestCases: z.array(
     z.object({
       input: z.string().min(1, 'Input is required'),
@@ -19,34 +23,33 @@ const problemSchema = z.object({
       explanation: z.string().min(1, 'Explanation is required')
     })
   ).min(1, 'At least one visible test case required'),
+
   hiddenTestCases: z.array(
     z.object({
       input: z.string().min(1, 'Input is required'),
       output: z.string().min(1, 'Output is required')
     })
   ).min(1, 'At least one hidden test case required'),
+
   startCode: z.array(
     z.object({
       language: z.enum(['C++', 'Java', 'JavaScript']),
       initialCode: z.string().min(1, 'Initial code is required')
     })
   ).length(3, 'All three languages required'),
+
   referenceSolution: z.array(
     z.object({
       language: z.enum(['C++', 'Java', 'JavaScript']),
       completeCode: z.string().min(1, 'Complete code is required')
     })
   ).length(3, 'All three languages required')
+
 });
 
 function AdminPanel() {
   const navigate = useNavigate();
-  const {
-    register,
-    control,
-    handleSubmit,
-    formState: { errors }
-  } = useForm({
+  const { register, control, handleSubmit, formState: { errors }} = useForm({
     resolver: zodResolver(problemSchema),
     defaultValues: {
       startCode: [
@@ -81,24 +84,26 @@ function AdminPanel() {
   });
 
   const onSubmit = async (data) => {
-    try {
+    try{
       await axiosClient.post('/problem/create', data);
       alert('Problem created successfully!');
       navigate('/');
-    } catch (error) {
+    } 
+    catch(error){
       alert(`Error: ${error.response?.data?.message || error.message}`);
     }
   };
 
-  return (
+  return(
     <div className="container mx-auto p-6">
       <h1 className="text-3xl font-bold mb-6">Create New Problem</h1>
-      
+
       <form onSubmit={handleSubmit(onSubmit)} className="space-y-6">
         {/* Basic Information */}
         <div className="card bg-base-100 shadow-lg p-6">
           <h2 className="text-xl font-semibold mb-4">Basic Information</h2>
           <div className="space-y-4">
+
             <div className="form-control">
               <label className="label">
                 <span className="label-text">Title</span>
@@ -158,6 +163,7 @@ function AdminPanel() {
                 </select> 
               </div>
             </div>
+
           </div>
         </div>
 
@@ -251,6 +257,7 @@ function AdminPanel() {
               </div>
             ))} 
           </div>
+
         </div>
 
         {/* Code Templates */}
@@ -289,6 +296,7 @@ function AdminPanel() {
                     />
                   </pre>
                 </div>
+
               </div>
             ))}
           </div>
@@ -297,7 +305,9 @@ function AdminPanel() {
         <button type="submit" className="btn btn-primary w-full">
           Create Problem
         </button>
+
       </form>
+
     </div>
   );
 }

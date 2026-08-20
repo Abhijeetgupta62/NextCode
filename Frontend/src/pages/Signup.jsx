@@ -6,10 +6,36 @@ import { useDispatch, useSelector } from 'react-redux';
 import { useNavigate, NavLink } from 'react-router';
 import { registerUser } from '../authSlice';
 
+
+
 const signupSchema = z.object({
-  firstName: z.string().min(3, "Minimum character should be 3"),
-  emailId: z.string().email("Invalid Email"),
-  password: z.string().min(8, "Password is too weak")
+  firstName: z
+    .string()
+    .min(3, "Minimum character should be 3"),
+
+  emailId: z
+    .string()
+    .email("Invalid Email"),
+
+  password: z
+    .string()
+    .min(8, "Password must be at least 8 characters")
+    .regex(
+      /[A-Z]/,
+      "Password must contain at least one capital letter"
+    )
+    .regex(
+      /[a-z]/,
+      "Password must contain at least one small letter"
+    )
+    .regex(
+      /[0-9]/,
+      "Password must contain at least one number"
+    )
+    .regex(
+      /[^A-Za-z0-9]/,
+      "Password must contain at least one special character"
+    ),
 });
 
 
@@ -22,8 +48,13 @@ function Signup() {
   const {
     register,
     handleSubmit,
+    watch,
     formState: { errors },
-  } = useForm({ resolver: zodResolver(signupSchema) });  
+  } = useForm({
+    resolver: zodResolver(signupSchema),
+    mode: "onChange",
+  }); 
+  const password = watch("password", ""); // live message password err
  
   useEffect(() => {
     if(isAuthenticated){
@@ -31,16 +62,29 @@ function Signup() {
     }
   }, [isAuthenticated, navigate]);
 
-  const onSubmit = (data) => {
-    dispatch(registerUser(data));
-  };
+  const onSubmit = async (data) => {
 
+    const result = await dispatch(registerUser(data));
+
+    if (registerUser.fulfilled.match(result)) {
+
+      navigate('/verify-otp', {
+        state: {
+          emailId: result.payload.emailId
+        }
+      });
+
+    }
+
+  };
+ 
   return (
-    <div className="min-h-screen flex items-center justify-center p-4 bg-base-200"> {/* Added a light bg for contrast */}
+    <div className="min-h-screen flex items-center justify-center p-4 bg-base-200">
       <div className="card w-96 bg-base-100 shadow-xl">
         <div className="card-body">
-          <h2 className="card-title justify-center text-3xl mb-6">Nextcode</h2> {/* Added mb-6 for spacing */}
+          <h2 className="card-title justify-center text-3xl mb-6">Nextcode</h2> 
           <form onSubmit={handleSubmit(onSubmit)}>
+
             {/* First Name Field */}
             <div className="form-control">
               <label className="label">
@@ -82,6 +126,7 @@ function Signup() {
                 <input
                   type={showPassword ? "text" : "password"}
                   placeholder="************"
+
                   // Added pr-10 (padding-right) to make space for the button
                   className={`input input-bordered w-full pr-10 ${errors.password ? 'input-error' : ''}`}
                   {...register('password')}
@@ -137,45 +182,4 @@ function Signup() {
 }
 
 
-
-
 export default Signup;
-
-
-
-
-
-
-
-
-
-
-
-
-
-// import { useEffect, useState } from "react";
-
-// function Signup(){
-//     const [name, setName] = useState('');
-//     const [email, setEmail] = useState('');
-//     const [password, setPassword] = useState('');
-
-//     const handleSubmit = (e)=>{
-//         e.preventDefault();
-//         console.log(name, email, password);
-        
-//         // validation
-
-//         // form ko submit kre
-//         // backend submit
-
-//     }
-//     return(<>
-//         <form onSubmit={handleSubmit} className="min-h-screen flex flex-col justify-center items-center gap-y-3">
-//             <input type="text" value={name} placeholder="Enter your FirstName" onChange={(e)=>setName(e.target.value)}></input>
-//             <input type="email" value={email} placeholder="Enter your Email" onChange={(e)=>setEmail(e.target.value)}></input>
-//             <input type="password" value={password} placeholder="Enter your Password" onChange={(e)=>setPassword(e.target.value)}></input>
-//             <button type="submit">Submit</button>
-//         </form>
-//     </>)
-// }

@@ -2,43 +2,44 @@ import { useEffect, useState } from 'react';
 import axiosClient from '../utils/axiosClient'
 import { NavLink } from 'react-router';
 
-const AdminVideo = () => {
+const AdminVideo = ()=>{
   const [problems, setProblems] = useState([]);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState(null);
-
 
   useEffect(() => {
     fetchProblems();
   }, []);
 
   const fetchProblems = async () => {
-    try {
+    try{
       setLoading(true);
       const { data } = await axiosClient.get('/problem/getAllProblem');
       setProblems(data);
-    } catch (err) {
+    } 
+    catch(err){
       setError('Failed to fetch problems');
       console.error(err);
-    } finally {
+    } 
+    finally{
       setLoading(false);
     }
   };
 
   const handleDelete = async (id) => {
-    if (!window.confirm('Are you sure you want to delete this problem?')) return;
+    if (!window.confirm('Are you sure you want to delete this video?')) return;
     
-    try {
+    try{
       await axiosClient.delete(`/video/delete/${id}`);
       setProblems(problems.filter(problem => problem._id !== id));
-    } catch (err) {
+    } 
+    catch(err){
       setError(err);
       console.log(err);
     }
   };
 
-
-  if (loading) {
+  if(loading){
     return (
       <div className="flex justify-center items-center h-64">
         <span className="loading loading-spinner loading-lg"></span>
@@ -46,7 +47,7 @@ const AdminVideo = () => {
     );
   }
 
-  if (error) {
+  if(error){
     return (
       <div className="alert alert-error shadow-lg my-4">
         <div>
@@ -81,6 +82,7 @@ const AdminVideo = () => {
               <tr key={problem._id}>
                 <th>{index + 1}</th>
                 <td>{problem.title}</td>
+
                 <td>
                   <span className={`badge ${
                     problem.difficulty === 'easy' 
@@ -92,6 +94,7 @@ const AdminVideo = () => {
                     {problem.difficulty}
                   </span>
                 </td>
+
                 <td>
                   <div className="flex gap-2">
                       {problem.tags.map((tag) => (
@@ -101,6 +104,7 @@ const AdminVideo = () => {
                       ))}
                     </div>
                 </td>
+
                 <td>
                   <div className="flex space-x-1">
                      <NavLink 
@@ -111,6 +115,7 @@ const AdminVideo = () => {
                     </NavLink>
                   </div>
                 </td>
+
                 <td>
                   <div className="flex space-x-2">
                     <button 
@@ -121,6 +126,7 @@ const AdminVideo = () => {
                     </button>
                   </div>
                 </td>
+
               </tr>
             ))}
           </tbody>
@@ -129,5 +135,6 @@ const AdminVideo = () => {
     </div>
   );
 };
+
 
 export default AdminVideo;

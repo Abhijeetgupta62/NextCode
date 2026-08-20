@@ -2,10 +2,7 @@ import { useState, useRef, useEffect } from 'react';
 import { Pause, Play } from 'lucide-react';
 
 
-
-const Editorial = ({ secureUrl, thumbnailUrl, duration }) => {
-
-
+const Editorial = ({ secureUrl, thumbnailUrl, duration })=>{
   const videoRef = useRef(null);
   const [isPlaying, setIsPlaying] = useState(false);
   const [currentTime, setCurrentTime] = useState(0);
@@ -19,12 +16,9 @@ const Editorial = ({ secureUrl, thumbnailUrl, duration }) => {
   };
 
   const togglePlayPause = () => {
-    if (videoRef.current) {
-      if (isPlaying) {
-        videoRef.current.pause();
-      } else {
-        videoRef.current.play();
-      }
+    if(videoRef.current) {
+      if (isPlaying) videoRef.current.pause();
+      else videoRef.current.play();
       setIsPlaying(!isPlaying);
     }
   };
@@ -32,12 +26,11 @@ const Editorial = ({ secureUrl, thumbnailUrl, duration }) => {
   // Update current time during playback
   useEffect(() => {
     const video = videoRef.current;
-    
     const handleTimeUpdate = () => {
-      if (video) setCurrentTime(video.currentTime);
+      if(video) setCurrentTime(video.currentTime);
     };
     
-    if (video) {
+    if(video){
       video.addEventListener('timeupdate', handleTimeUpdate);
       return () => video.removeEventListener('timeupdate', handleTimeUpdate);
     }
