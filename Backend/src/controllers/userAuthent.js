@@ -4,7 +4,8 @@ const validate = require('../utils/validator');
 const bcrypt = require("bcrypt");
 const jwt = require('jsonwebtoken');
 const Submission = require("../models/submission")
-const transporter = require("../config/mail");
+// const resend = require("../config/mail");
+const brevo = require("../config/mail");
 const crypto = require("crypto");
 
 
@@ -49,30 +50,43 @@ const register = async (req, res)=>{
         });
 
         // Send OTP Email
-        await transporter.sendMail({
-            from: process.env.EMAIL_USER,
-            to: emailId,
+        await brevo.transactionalEmails.sendTransacEmail({
+            sender: {
+                name: process.env.BREVO_SENDER_NAME,
+                email: process.env.BREVO_SENDER_EMAIL
+            },
+
+            to: [
+                {
+                    email: emailId
+                }
+            ],
+
             subject: "NextCode Email Verification",
-            html: `
+
+            htmlContent: `
                 <div style="font-family: Arial, sans-serif;">
+
                     <h2>Welcome to NextCode!</h2>
-                    <p>
-                        Thank you for creating an account.
-                    </p>
-                    <p>
-                        Your email verification OTP is:
-                    </p>
+
+                    <p>Thank you for creating an account.</p>
+
+                    <p>Your email verification OTP is:</p>
+
                     <h1 style="letter-spacing: 8px;">
                         ${otp}
                     </h1>
+
                     <p>
                         This OTP will expire in
                         <strong>3 minutes</strong>.
                     </p>
+
                     <p>
                         If you did not create this account,
                         you can ignore this email.
                     </p>
+
                 </div>
             `
         });
@@ -187,30 +201,45 @@ const resendOTP = async (req, res)=>{
         await user.save();
 
         // Send new OTP
-        await transporter.sendMail({
-            from: process.env.EMAIL_USER,
-            to: emailId,
+        await brevo.transactionalEmails.sendTransacEmail({
+            sender: {
+                name: process.env.BREVO_SENDER_NAME,
+                email: process.env.BREVO_SENDER_EMAIL
+            },
+
+            to: [
+                {
+                    email: emailId
+                }
+            ],
+
             subject: "NextCode - New OTP",
-            html: `
+
+            htmlContent: `
                 <div style="font-family: Arial, sans-serif;">
+
                     <h2>NextCode Email Verification</h2>
-                    <p>
-                        Your new verification OTP is:
-                    </p>
+
+                    <p>Your new verification OTP is:</p>
+
                     <h1 style="letter-spacing: 8px;">
                         ${otp}
                     </h1>
+
                     <p>
                         This OTP will expire in
                         <strong>3 minutes</strong>.
                     </p>
+
                     <p>
                         If you did not request this OTP,
                         please ignore this email.
                     </p>
+
                 </div>
             `
         });
+
         res.status(200).json({
             message: "New OTP sent to your email"
         });
@@ -323,30 +352,45 @@ const forgotPassword = async (req, res)=>{
         await user.save();
 
         // Send email
-        await transporter.sendMail({
-            from: process.env.EMAIL_USER,
-            to: emailId,
+        await brevo.transactionalEmails.sendTransacEmail({
+            sender: {
+                name: process.env.BREVO_SENDER_NAME,
+                email: process.env.BREVO_SENDER_EMAIL
+            },
+
+            to: [
+                {
+                    email: emailId
+                }
+            ],
+
             subject: "NextCode - Password Reset OTP",
-            html: `
+
+            htmlContent: `
                 <div style="font-family: Arial, sans-serif;">
+
                     <h2>NextCode Password Reset</h2>
+
                     <p>
                         We received a request to reset your password.
                     </p>
-                    <p>
-                        Your password reset OTP is:
-                    </p>
+
+                    <p>Your password reset OTP is:</p>
+
                     <h1 style="letter-spacing: 8px;">
                         ${resetOtp}
                     </h1>
+
                     <p>
                         This OTP will expire in
-                        <strong>10 minutes</strong>.
+                        <strong>3 minutes</strong>.
                     </p>
+
                     <p>
                         If you did not request a password reset,
                         please ignore this email.
                     </p>
+
                 </div>
             `
         });
