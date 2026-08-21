@@ -162,7 +162,7 @@ const ProblemPage = () => {
   }
 
   return (
-    <div className="h-[calc(100vh-80px)] -mt-3 flex bg-base-100 overflow-hidden">
+    <div className="h-[calc(100vh-80px)] flex bg-base-100 overflow-hidden">
       {/* Left Panel */}
       <div className="w-1/2 flex flex-col border-r border-base-300">
         {/* Left Tabs */}
@@ -390,7 +390,7 @@ const ProblemPage = () => {
               {/* Monaco Editor */}
               <div className="flex-1">
                 <Editor
-                  height="100%"
+                  height="98%"
                   language={getLanguageForMonaco(selectedLanguage)}
                   value={code}
                   onChange={handleEditorChange}
