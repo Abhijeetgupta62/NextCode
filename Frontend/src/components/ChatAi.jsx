@@ -7,8 +7,7 @@ import { Send } from 'lucide-react';
 
 function ChatAi({problem}) {
     const [messages, setMessages] = useState([
-        { role: 'model', parts:[{text: "Hi, How are you"}]},
-        { role: 'user', parts:[{text: "I am Good"}]}
+        { role: 'model', parts: [{ text: "Hi, How are you?" }] }
     ]);
 
     const { register, handleSubmit, reset,formState: {errors} } = useForm();
@@ -18,35 +17,62 @@ function ChatAi({problem}) {
         messagesEndRef.current?.scrollIntoView({ behavior: "smooth" });
     }, [messages]);
 
-    const onSubmit = async (data)=>{
-        setMessages(prev => [...prev, { role: 'user', parts:[{text: data.message}] }]);
+    const onSubmit = async (data) => {
+        const userMessage = {
+            role: 'user',
+            parts: [{ text: data.message }]
+        };
+        // UI mein user message show karo
+        setMessages(prev => [...prev, userMessage]);
         reset();
         try{
+            // Gemini ko sirf actual conversation bhejo
+            // Initial "Hi, How are you?" ko history mein nahi bhejna
+            const conversationHistory = messages
+                .filter((msg) => msg.role === 'user' || msg.role === 'model')
+                .filter((msg, index) => {
+                    // Initial dummy model message remove
+                    return !(index === 0 && msg.role === 'model');
+                });
+            const updatedMessages = [
+                ...conversationHistory,
+                userMessage
+            ];
             const response = await axiosClient.post("/ai/chat", {
-                messages:messages,
-                title:problem.title,
-                description:problem.description,
+                messages: updatedMessages,
+                title: problem.title,
+                description: problem.description,
                 testCases: problem.visibleTestCases,
-                startCode:problem.startCode
+                startCode: problem.startCode
             });
-        
-            setMessages(prev => [...prev, { 
-                role: 'model', 
-                parts:[{text: response.data.message}] 
-            }]);
+            setMessages(prev => [
+                ...prev,
+                {
+                    role: 'model',
+                    parts: [{ text: response.data.message }]
+                }
+            ]);
         } 
         catch(error){
-            console.error("API Error:", error);
-            setMessages(prev => [...prev, { 
-                role: 'model', 
-                parts:[{text: "Error from AI Chatbot"}]
-            }]);
+            console.error(
+                "API Error:",
+                error.response?.data || error.message
+            );
+            setMessages(prev => [
+                ...prev,
+                {
+                    role: 'model',
+                    parts: [{
+                        text:
+                            error.response?.data?.message ||
+                            "Error from AI Chatbot"
+                    }]
+                }
+            ]);
         }
     };
-
     return(
         <div className="flex flex-col h-screen max-h-[80vh] min-h-125">
-
             <div className="flex-1 overflow-y-auto p-4 space-y-4">
                 {messages.map((msg, index) => (
                     <div key={index} className={`chat ${msg.role === "user" ? "chat-end" : "chat-start"}`}>
@@ -73,7 +99,6 @@ function ChatAi({problem}) {
         </div>
     );
 }
-
 
 
 

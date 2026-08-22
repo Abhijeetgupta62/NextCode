@@ -1,6 +1,6 @@
 const { GoogleGenAI } = require("@google/genai");
 
-
+ 
 const solveDoubt = async(req , res)=>{
     try{
         const {messages,title,description,testCases,startCode} = req.body;
@@ -8,7 +8,7 @@ const solveDoubt = async(req , res)=>{
        
         async function main() {
             const response = await ai.models.generateContent({
-                model: "gemini-1.5-flash",
+                model: 'gemini-3.6-flash',
                 contents: messages,
                 config: {
                 systemInstruction: `

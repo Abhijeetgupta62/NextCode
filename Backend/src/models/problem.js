@@ -2,6 +2,11 @@ const mongoose = require('mongoose');
 const {Schema} = mongoose;
 
 const problemSchema = new Schema({
+    problemNumber: {
+        type: Number,
+        required: true,
+        unique: true
+    },
     title:{
         type:String,
         required:true

@@ -8,7 +8,6 @@ import ChatAi from '../components/ChatAi';
 import Editorial from '../components/Editorial';
 
 
-
 const langMap = {
     cpp: 'C++',
     java: 'Java',
@@ -61,7 +60,7 @@ const ProblemPage = () => {
 
   // Update code when language changes
   useEffect(() => {
-    if (problem) {
+    if(problem){
       const startCode = problem.startCode || [];
       const selectedCode = startCode.find(
         sc => sc.language === langMap[selectedLanguage]
@@ -94,18 +93,33 @@ const ProblemPage = () => {
           language: selectedLanguage
         }
       );
-      setRunResult(response.data);
+      setRunResult({
+        success: response.data.success ?? false,
+        testCases: Array.isArray(response.data.testCases)
+          ? response.data.testCases
+          : [],
+        runtime: response.data.runtime ?? 0,
+        memory: response.data.memory ?? 0,
+        error: response.data.error || null,
+        testCasesPassed: response.data.testCasesPassed ?? 0,
+        totalTestCases: response.data.totalTestCases ?? 0
+      });
       setActiveRightTab('testcase');
     } 
     catch(error){
       console.error('Error running code:', error);
       setRunResult({
         success: false,
-        error: 'Internal server error'
+        testCases: [],
+        runtime: 0,
+        memory: 0,
+        error:
+          error.response?.data?.error ||
+          'Unable to run code. Please try again.'
       });
       setActiveRightTab('testcase');
     } 
-    finally {
+    finally{
       setIsRunning(false);
     }
   };
@@ -121,15 +135,34 @@ const ProblemPage = () => {
           language: selectedLanguage
         }
       );
-      setSubmitResult(response.data);
+      setSubmitResult({
+        accepted: response.data.accepted ?? false,
+        error: response.data.error || null,
+        totalTestCases: response.data.totalTestCases ?? 0,
+        passedTestCases: response.data.passedTestCases ?? 0,
+        runtime: response.data.runtime ?? 0,
+        memory: response.data.memory ?? 0
+      });
       setActiveRightTab('result');
-
     } 
     catch(error){
       console.error('Error submitting code:', error);
-      setSubmitResult(null);
+      setSubmitResult({
+        accepted: false,
+        error:
+          error.response?.data?.error ||
+          'Unable to submit code. Please try again.',
+        totalTestCases:
+          error.response?.data?.totalTestCases || 0,
+        passedTestCases:
+          error.response?.data?.passedTestCases || 0,
+        runtime:
+          error.response?.data?.runtime || 0,
+        memory:
+          error.response?.data?.memory || 0
+      });
       setActiveRightTab('result');
-    } 
+    }
     finally{
       setIsSubmitting(false);
     }
@@ -154,7 +187,7 @@ const ProblemPage = () => {
   };
 
   if(loading && !problem){
-    return (
+    return(
       <div className="flex justify-center items-center min-h-screen">
         <span className="loading loading-spinner loading-lg"></span>
       </div>
@@ -396,7 +429,7 @@ const ProblemPage = () => {
                   onChange={handleEditorChange}
                   onMount={handleEditorDidMount}
                   theme="vs-dark"
-                  options={{
+                  options={{ 
                     fontSize: 14,
                     minimap: { enabled: false },
                     scrollBeyondLastLine: false,
@@ -435,7 +468,7 @@ const ProblemPage = () => {
                         <p className="text-sm">Memory: {runResult.memory+" KB"}</p>
                         
                         <div className="mt-4 space-y-2">
-                          {runResult.testCases.map((tc, i) => (
+                          {(runResult.testCases || []).map((tc, i) => (
                             <div key={i} className="bg-base-100 p-3 rounded text-xs">
                               <div className="font-mono">
                                 <div><strong>Input:</strong> {tc.stdin}</div>
@@ -451,16 +484,25 @@ const ProblemPage = () => {
                       </div>
                     ) : (
                       <div>
-                        <h4 className="font-bold">❌ Error</h4>
+                        <h4 className="font-bold">{runResult.error || 'Code execution failed'}</h4>
                         <div className="mt-4 space-y-2">
-                          {runResult.testCases.map((tc, i) => (
+                          {(runResult.testCases || []).map((tc, i) => (
                             <div key={i} className="bg-base-100 p-3 rounded text-xs">
                               <div className="font-mono">
-                                <div className='text-white'><strong>Input:</strong> {tc.stdin}</div>
-                                <div className='text-white'><strong>Expected:</strong> {tc.expected_output}</div>
-                                <div className='text-white'><strong>Output:</strong> {tc.stdout}</div>
-                                <div className={tc.status_id==3 ? 'text-green-600' : 'text-red-600'}>
-                                  {tc.status_id==3 ? '✓ Passed' : '✗ Failed'}
+                                <div className='text-base-content'><strong>Input:</strong> {tc.stdin}</div>
+                                <div className='text-base-content'><strong>Expected:</strong> {tc.expected_output}</div>
+                                <div className='text-base-content'><strong>Output:</strong> {tc.stdout}</div>
+                                <div className={tc.status_id === 3 ? 'text-green-600' : 'text-red-600'}>
+                                  {tc.status_id === 3
+                                    ? '✓ Passed'
+                                    : tc.status_id === 6
+                                      ? '✗ Compilation Error'
+                                      : tc.status_id === 7
+                                        ? '✗ Runtime Error'
+                                        : tc.status_id === 5
+                                          ? '✗ Time Limit Exceeded'
+                                          : '✗ Wrong Answer'
+                                  }
                                 </div>
                               </div>
                             </div>
@@ -517,4 +559,4 @@ const ProblemPage = () => {
 };
 
 
-export default ProblemPage;
+export default ProblemPage; 
