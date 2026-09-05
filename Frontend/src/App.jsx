@@ -60,14 +60,12 @@ function App(){
       <Route path="/admin/video" element={isAuthenticated && user?.role === 'admin' ? <AdminVideo /> : <Navigate to="/" />} />
       <Route path="/admin/upload/:problemId" element={isAuthenticated && user?.role === 'admin' ? <AdminUpload /> : <Navigate to="/" />} />
       <Route path="/problem/:problemId" element={<Layout> <ProblemPage/> </Layout>}></Route>
-      <Route path="/discussions" element={isAuthenticated? <Layout> <ComingSoonPage /> </Layout>: <ComingSoonPage />}></Route>
-      <Route path="/contests" element={isAuthenticated? <Layout> <ComingSoonPage /> </Layout>: <ComingSoonPage />}></Route>
-      <Route path="/leaderboard" element={isAuthenticated? <Layout> <ComingSoonPage /> </Layout>: <ComingSoonPage />}></Route>
-      <Route path="/bookmarks" element={isAuthenticated? <Layout> <ComingSoonPage /> </Layout>: <ComingSoonPage />}></Route>
-      <Route path="/progress" element={isAuthenticated? <Layout> <ComingSoonPage /> </Layout>: <ComingSoonPage />}></Route>
-      <Route path="/profile" element={isAuthenticated? <Layout> <ComingSoonPage /> </Layout>: <ComingSoonPage />}></Route>
-      <Route path="/bookmarks" element={isAuthenticated? <Layout> <ComingSoonPage /> </Layout>: <ComingSoonPage />}></Route>
-            
+      <Route path="/discussions" element={isAuthenticated? <Layout> <ComingSoonPage title="Discussions" /> </Layout>: <ComingSoonPage title="Discussions" />}></Route>
+      <Route path="/contests" element={isAuthenticated? <Layout> <ComingSoonPage title="Contests" /> </Layout>: <ComingSoonPage title="Contests" />}></Route>
+      <Route path="/leaderboard" element={isAuthenticated? <Layout> <ComingSoonPage title="Leaderboard" /> </Layout>: <ComingSoonPage title="Leaderboard" />}></Route>
+      <Route path="/bookmarks" element={<Layout> <ComingSoonPage title="Bookmarks" /> </Layout>}></Route>
+      <Route path="/progress" element={<Layout> <ComingSoonPage title="Progress" /> </Layout>}></Route>
+      <Route path="/profile" element={<Layout> <ComingSoonPage title="Profile" /> </Layout>}></Route>   
     </Routes>
   </>) 
   
