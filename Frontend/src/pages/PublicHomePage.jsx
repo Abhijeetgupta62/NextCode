@@ -3,7 +3,7 @@ import { NavLink, useNavigate } from 'react-router';
 import { useSelector } from 'react-redux';
 import axiosClient from '../utils/axiosClient';
 
-function PublicHomePage() {
+function PublicHomePage() { 
   const { user } = useSelector((state) => state.auth);
   const navigate = useNavigate();
 

@@ -832,7 +832,7 @@ function Homepage() {
     </div>
   );
 }
-
+ 
 // DIFFICULTY BADGE
 const getDifficultyBadgeColor = (
 difficulty
