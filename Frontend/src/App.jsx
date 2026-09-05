@@ -16,7 +16,8 @@ import Navbar from "./components/Navbar";
 import VerifyOtp from "./pages/VerifyOtp";
 import ForgotPassword from "./pages/ForgotPassword";
 import ResetPassword from "./pages/ResetPassword";
-
+// import DiscussionPage from "./components/DiscussionPage";
+import ComingSoonPage from "./components/comingSoon";
 
 
 function Layout({ children }) {
@@ -59,10 +60,17 @@ function App(){
       <Route path="/admin/video" element={isAuthenticated && user?.role === 'admin' ? <AdminVideo /> : <Navigate to="/" />} />
       <Route path="/admin/upload/:problemId" element={isAuthenticated && user?.role === 'admin' ? <AdminUpload /> : <Navigate to="/" />} />
       <Route path="/problem/:problemId" element={<Layout> <ProblemPage/> </Layout>}></Route>
+      <Route path="/discussions" element={<Layout> <ComingSoonPage/> </Layout>}></Route>
+      <Route path="/contests" element={<Layout> <ComingSoonPage/> </Layout>}></Route>
+      <Route path="/leaderboard" element={<Layout> <ComingSoonPage/> </Layout>}></Route>
+      <Route path="/bookmarks" element={<Layout> <ComingSoonPage/> </Layout>}></Route>
+      <Route path="/progress" element={<Layout> <ComingSoonPage/> </Layout>}></Route>
+      <Route path="/profile" element={<Layout> <ComingSoonPage/> </Layout>}></Route>
+      <Route path="/bookmarks" element={<Layout> <ComingSoonPage/> </Layout>}></Route>
             
     </Routes>
   </>) 
- 
+  
 } 
 
 

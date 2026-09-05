@@ -162,7 +162,8 @@ const verifyOTP = async (req, res)=>{
                 firstName: user.firstName,
                 emailId: user.emailId,
                 _id: user._id,
-                role: user.role
+                role: user.role,
+                profilePhoto: user.profilePhoto
             },
             message: "Email verified successfully"
         });
@@ -274,6 +275,7 @@ const login = async (req,res)=>{
             emailId: user.emailId,
             _id: user._id,
             role:user.role,
+            profilePhoto: user.profilePhoto,
         }
 
         const token =  jwt.sign({_id:user._id , emailId:emailId, role:user.role},process.env.JWT_KEY,{expiresIn: 60*60});

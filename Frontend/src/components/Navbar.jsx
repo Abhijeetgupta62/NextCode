@@ -164,7 +164,7 @@ function Navbar() {
                 </NavLink>
               </li>
               <li>
-                <NavLink to="/discussions">
+                <NavLink to="/discussions"> 
                   Discussions
                 </NavLink>
               </li>
