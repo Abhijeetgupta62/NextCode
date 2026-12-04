@@ -1,14 +1,12 @@
 const { createClient } = require('redis');
 
-const redisClient = createClient({
+const client = createClient({
     username: 'default',
-    password: process.env.REDIS_PASS,
+    password: '3G45oqykydmcwOG7Jm8K82h0dQDQfDsy',
     socket: {
-        host: 'vein-sterling-megasmart-52403.db.redis.io',
-        port: 16093
+        host: 'camp-natural-pet-31516.db.redis.io',
+        port: 15807
     }
 });
 
-
 module.exports = redisClient;
-
